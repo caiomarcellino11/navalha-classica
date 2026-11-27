@@ -7,18 +7,26 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Criar a tabela de clientes.
      */
-   public function up(): void
-{
-    Schema::create('clientes', function (Blueprint $table) {
-        $table->id();
-        $table->string('nome');
-        $table->string('telefone', 20)->unique();
-        $table->string('email')->unique();
-        $table->date('data_nascimento');
-        $table->text('observacoes')->nullable();
-        $table->timestamps();
-    });
-}
+    public function up(): void
+    {
+        Schema::create('clientes', function (Blueprint $table) {
+            $table->id();
+            $table->string('nome');
+            $table->string('telefone', 20)->unique();
+            $table->string('email')->unique();
+            $table->date('data_nascimento');
+            $table->text('observacoes')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverter a criação da tabela.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('clientes');
+    }
 };
