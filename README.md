@@ -1,443 +1,513 @@
-# 💈 Navalha Clássica — Sistema de Gestão para Barbearias
+<div align="center">
+
+# 💈 Navalha Clássica
+
+### Sistema de Gestão para Barbearia e Estética Masculina
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow?style=for-the-badge)
 
-## 📌 Sobre o projeto
+![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
+![Tests](https://img.shields.io/badge/Testes-70%20aprovados-success)
+![Assertions](https://img.shields.io/badge/Assertions-295-success)
 
-O Navalha Clássica é um sistema web de gestão para barbearias,
-desenvolvido com o objetivo de centralizar, organizar e automatizar
-os processos administrativos e operacionais de um estabelecimento.
+Projeto Integrador Final — SENAI-SP
 
-O projeto busca oferecer uma solução segura, organizada, escalável
-e de fácil manutenção, utilizando boas práticas de desenvolvimento
-de software e uma arquitetura baseada em APIs REST.
+</div>
 
-O sistema está sendo desenvolvido de forma colaborativa, utilizando
-Git e GitHub para controle de versionamento e organização das
-etapas de desenvolvimento.
+---
+
+## 📖 Sobre o projeto
+
+O Navalha Clássica é um sistema de gestão desenvolvido
+para atender às necessidades de uma barbearia,
+centralizando o gerenciamento de clientes, produtos,
+serviços e agendamentos.
+
+O projeto busca solucionar problemas relacionados à
+organização de atendimentos, conflitos de horários,
+controle de produtos e identificação das preferências
+dos clientes.
+
+A aplicação está sendo desenvolvida com Laravel,
+PostgreSQL e uma API RESTful autenticada, priorizando
+segurança, organização, manutenção e integridade
+dos dados.
+
+## 🎓 Contexto acadêmico
+
+| Informação | Descrição |
+|---|---|
+| Instituição | SENAI-SP |
+| Curso | Técnico em Desenvolvimento de Sistemas |
+| Unidade curricular | Programação Back-End |
+| Professor | Diogo Barbosa |
+| Grupo | G11 |
+| Tema | 04 — Barbearia e Estética Masculina |
+
+### Equipe
+
+| Integrante | Responsabilidade |
+|---|---|
+| Caio | Desenvolvimento Back-End |
+| Beatriz | Desenvolvimento Front-End |
 
 ---
 
 ## 🎯 Objetivos
 
-- Centralizar o gerenciamento de clientes.
-- Automatizar o gerenciamento de agendamentos.
-- Organizar os serviços oferecidos pela barbearia.
-- Gerenciar funcionários e suas permissões.
-- Proteger informações pessoais e administrativas.
-- Facilitar o acompanhamento financeiro.
-- Desenvolver uma API REST segura e organizada.
-- Aplicar boas práticas de engenharia de software.
-- Permitir futuras expansões e integrações.
+- Centralizar o cadastro e gerenciamento de clientes.
+- Organizar o catálogo de produtos e serviços.
+- Controlar a disponibilidade dos barbeiros.
+- Impedir conflitos de agendamento.
+- Calcular automaticamente os valores dos atendimentos.
+- Controlar as permissões dos usuários.
+- Disponibilizar uma API RESTful segura.
+- Integrar o Back-End à interface web em Blade.
 
 ---
 
-## 🚧 Status do projeto
-
-**Em desenvolvimento.**
-
-Atualmente, o projeto está concentrado na construção do Back-End,
-na implementação das regras de negócio, na segurança da aplicação
-e na validação das permissões de acesso.
-
-O módulo de clientes já possui operações CRUD implementadas.
-
-O sistema de autenticação está implementado e os testes manuais
-de autorização por perfil estão em andamento.
-
----
-
-## 🛠️ Tecnologias utilizadas
+## 🚀 Tecnologias
 
 | Tecnologia | Finalidade |
 |---|---|
-| PHP | Linguagem de programação Back-End |
-| Laravel | Framework de desenvolvimento |
-| Laravel Sanctum | Autenticação por tokens |
-| PostgreSQL | Banco de dados relacional |
+| PHP | Linguagem de programação |
+| Laravel | Framework Back-End |
+| Laravel Sanctum | Autenticação da API |
+| PostgreSQL | Banco de dados principal |
+| SQLite | Banco isolado para testes |
+| Eloquent ORM | Manipulação de dados |
+| PHPUnit | Testes automatizados |
 | Composer | Gerenciamento de dependências |
-| Eloquent ORM | Comunicação com o banco de dados |
-| Laravel Artisan | Ferramenta de linha de comando |
-| Laravel Tinker | Testes e manipulação de dados |
-| PowerShell | Execução de comandos e testes |
-| cURL | Testes de requisições HTTP |
-| Git | Controle de versionamento |
-| GitHub | Hospedagem e colaboração |
+| Blade | Interface web planejada |
+| Git e GitHub | Versionamento e colaboração |
 
-### Ambiente utilizado no desenvolvimento
+### Ambiente validado
 
 - PHP 8.5.9
 - PostgreSQL 18.4
-- Windows
-- Servidor PostgreSQL em ambiente Linux
+- PHPUnit 12.5.45
 
-As versões mínimas das dependências devem ser verificadas
-no arquivo `composer.json`.
+A versão instalada do Laravel pode ser consultada com:
 
----
-
-## 🏗️ Arquitetura do projeto
-
-O Back-End utiliza o padrão arquitetural MVC
-(Model-View-Controller), com foco na construção de uma API REST.
-
-A aplicação utiliza separação de responsabilidades entre Models,
-Controllers, Form Requests, Middlewares, Routes e Migrations.
-
-### Models
-
-Responsáveis pela representação das entidades da aplicação
-e pela comunicação com o banco de dados por meio do Eloquent ORM.
-
-### Controllers
-
-Responsáveis pelo processamento das requisições HTTP,
-execução das operações e retorno das respostas da API.
-
-### Form Requests
-
-Responsáveis pela validação dos dados recebidos,
-mantendo as regras de validação separadas dos Controllers.
-
-### Middlewares
-
-Responsáveis pela interceptação das requisições,
-verificação da autenticação e controle das permissões.
-
-### Migrations
-
-Responsáveis pelo versionamento da estrutura do banco de dados.
-
-### Routes
-
-Responsáveis pelo mapeamento dos endpoints da aplicação.
+```bash
+php artisan --version
+```
 
 ---
 
-## 📂 Estrutura dos principais arquivos
+## 🏗️ Arquitetura
+
+O projeto utiliza o padrão MVC e os recursos nativos
+do Laravel para separar responsabilidades.
+
+```text
+Interface Web / Cliente HTTP
+             |
+             v
+       Rotas da aplicação
+             |
+             v
+         Middlewares
+    Autenticação e autorização
+             |
+             v
+       Controllers
+             |
+             v
+      Form Requests
+      Validação de dados
+             |
+             v
+       Models / Eloquent
+             |
+             v
+         PostgreSQL
+```
+
+### Organização do projeto
 
 ```text
 navalha-classica/
-│
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/
 │   │   │   ├── AuthController.php
 │   │   │   └── ClienteController.php
-│   │   │
 │   │   ├── Middleware/
 │   │   │   └── RoleMiddleware.php
-│   │   │
 │   │   └── Requests/
 │   │       ├── LoginRequest.php
 │   │       ├── StoreClienteRequest.php
 │   │       └── UpdateClienteRequest.php
-│   │
-│   └── Models/
-│       ├── Cliente.php
-│       └── User.php
-│
+│   ├── Models/
+│   │   ├── Cliente.php
+│   │   └── User.php
+│   └── Providers/
+│       └── AppServiceProvider.php
 ├── bootstrap/
-│   └── app.php
-│
 ├── config/
-│
 ├── database/
-│   └── migrations/
-│
-├── public/
-│
+│   ├── factories/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
 ├── routes/
 │   ├── api.php
-│   ├── web.php
-│   └── console.php
-│
+│   └── web.php
 ├── tests/
-│
+│   ├── Feature/
+│   ├── Unit/
+│   └── TestCase.php
 ├── .env.example
 ├── .gitignore
-├── artisan
 ├── composer.json
-├── composer.lock
+├── phpunit.xml
 └── README.md
 ```
 
 ---
 
+## 📦 Funcionalidades
+
+### Gerenciamento de clientes
+
+- [x] Cadastro de clientes.
+- [x] Listagem de clientes.
+- [x] Consulta individual.
+- [x] Atualização de informações.
+- [x] Exclusão de clientes.
+- [x] Validação de campos obrigatórios.
+- [x] Validação de e-mails.
+- [x] Unicidade de telefone e e-mail.
+- [x] Registro de observações e preferências.
+- [ ] Paginação.
+- [ ] Busca e filtros.
+- [ ] Interface web em Blade.
+
+### Catálogo de produtos e serviços
+
+- [ ] Cadastro de produtos.
+- [ ] Cadastro de serviços.
+- [ ] Gerenciamento de categorias.
+- [ ] Controle de preços.
+- [ ] Controle de estoque.
+- [ ] Duração estimada dos serviços.
+- [ ] Status ativo e inativo.
+- [ ] Filtros e ordenação por preço.
+
+### Gerenciamento de agendamentos
+
+- [ ] Cadastro de agendamentos.
+- [ ] Vinculação com clientes.
+- [ ] Vinculação com barbeiros.
+- [ ] Seleção de produtos e serviços.
+- [ ] Controle de disponibilidade.
+- [ ] Bloqueio de conflitos de horários.
+- [ ] Bloqueio de datas retroativas.
+- [ ] Cálculo automático do valor total.
+- [ ] Controle de status.
+- [ ] Cancelamento de agendamentos.
+
+---
+
 ## 🗄️ Banco de dados
 
-O sistema utiliza PostgreSQL como banco de dados principal.
+O PostgreSQL é utilizado como banco principal,
+com estrutura versionada por migrations do Laravel.
 
-A estrutura das tabelas é gerenciada por meio das migrations
-do Laravel, permitindo o versionamento e a evolução do banco.
+### Entidades implementadas
 
-### Tabela `clientes`
-
-Responsável pelo armazenamento das informações dos clientes.
-
-| Campo | Tipo | Descrição |
-|---|---|---|
-| id | BIGINT | Identificador único |
-| nome | VARCHAR | Nome completo |
-| telefone | VARCHAR | Telefone único |
-| email | VARCHAR | E-mail único |
-| data_nascimento | DATE | Data de nascimento |
-| observacoes | TEXT | Informações adicionais |
-| created_at | TIMESTAMP | Data de cadastro |
-| updated_at | TIMESTAMP | Última atualização |
-
-O banco possui restrições de unicidade para telefone e e-mail,
-evitando registros duplicados.
-
-### Tabela `users`
-
-Responsável pelo armazenamento dos usuários da aplicação.
-
-| Campo | Descrição |
+| Entidade | Responsabilidade |
 |---|---|
-| id | Identificador único |
-| name | Nome do usuário |
-| email | E-mail de autenticação |
-| password | Hash da senha |
-| role | Perfil de acesso |
-| email_verified_at | Data de verificação do e-mail |
-| remember_token | Token de sessão |
-| created_at | Data de criação |
-| updated_at | Data de atualização |
+| users | Usuários e perfis de acesso |
+| clientes | Cadastro e informações dos clientes |
+| personal_access_tokens | Tokens de autenticação |
+| sessions | Armazenamento de sessões |
+| cache | Armazenamento de cache |
+| jobs | Processamento de filas |
 
-### Tabela `personal_access_tokens`
+### Entidades de negócio planejadas
 
-Responsável pelo armazenamento dos tokens de autenticação
-gerenciados pelo Laravel Sanctum.
+- Produtos e serviços.
+- Categorias.
+- Agendamentos.
+- Itens dos agendamentos.
 
-Os tokens são armazenados de forma protegida e possuem
-controle de expiração e revogação.
-
----
-
-## 👥 Gerenciamento de clientes
-
-O módulo de clientes possui as seguintes funcionalidades:
-
-- Cadastro de clientes.
-- Listagem de clientes.
-- Consulta individual.
-- Atualização de informações.
-- Exclusão de registros.
-- Validação dos dados recebidos.
-- Verificação de e-mails duplicados.
-- Verificação de telefones duplicados.
-- Tratamento de registros inexistentes.
-- Controle de acesso por perfil de usuário.
+A modelagem dos novos módulos será desenvolvida
+utilizando relacionamentos Eloquent e integridade
+referencial.
 
 ---
 
-## 🔐 Autenticação e segurança
+## 🔐 Segurança
 
-A autenticação da API utiliza Laravel Sanctum com Bearer Tokens.
+A segurança é tratada como parte do desenvolvimento,
+utilizando os mecanismos nativos do Laravel e testes
+automatizados.
 
-Após realizar o login com credenciais válidas, o usuário
-recebe um token de autenticação temporário.
+### Autenticação
 
-O token deve ser enviado no cabeçalho das requisições
-aos endpoints protegidos.
+- Autenticação via Laravel Sanctum.
+- Emissão de Bearer Tokens.
+- Armazenamento de tokens por hash SHA-256.
+- Expiração individual de tokens em oito horas.
+- Revogação do token utilizado durante o logout.
+- Preservação dos tokens de outros dispositivos.
+- Senhas armazenadas por hash BCrypt.
+- Respostas genéricas para credenciais inválidas.
+- Cabeçalho Cache-Control: no-store no login.
 
-```http
-Authorization: Bearer SEU_TOKEN
-Accept: application/json
-```
+### Proteção contra tentativas excessivas de login
 
-### Medidas de segurança implementadas
+O Rate Limiter utiliza dois critérios:
 
-- Autenticação baseada em tokens.
-- Armazenamento de senhas utilizando hash.
-- Verificação de credenciais.
-- Tokens com expiração de 8 horas.
-- Revogação de tokens durante o logout.
-- Bloqueio de tokens inválidos.
-- Bloqueio de tokens expirados.
-- Limitação de requisições na rota de login.
-- Limite de 5 tentativas por minuto na rota de login.
-- Controle de acesso por perfil.
-- Validação de dados utilizando Form Requests.
-- Restrições de unicidade no banco de dados.
-- Tratamento personalizado de erros 404.
-- Utilização do arquivo `.env` para configurações sensíveis.
-- Utilização do Eloquent ORM para consultas ao banco.
+| Critério | Limite |
+|---|---|
+| Endereço IP | 5 requisições por minuto |
+| Conta de usuário | 10 requisições por minuto |
 
-Essas medidas representam a base de segurança implementada
-até o momento. Uma revisão complementar será realizada antes
-da disponibilização do sistema em produção.
+Ao atingir o limite, a API retorna HTTP 429.
 
----
+Os limites contabilizam requisições de login,
+não apenas tentativas com senhas incorretas.
 
-## 🛡️ Controle de acesso — RBAC
+### Proteção contra enumeração de usuários
 
-O sistema utiliza controle de acesso baseado em funções,
-conhecido como Role-Based Access Control (RBAC).
+O processo de autenticação utiliza um hash fictício
+quando o e-mail informado não existe no banco.
 
-A implementação é realizada por meio do `RoleMiddleware`,
-responsável por verificar se o usuário autenticado possui
-permissão para acessar determinado recurso.
+Isso permite realizar uma verificação de hash nos
+dois cenários, reduzindo diferenças no tempo de
+processamento das credenciais inválidas.
 
-### Perfis disponíveis
+A técnica reduz o risco de enumeração, mas não
+garante tempos de resposta rigorosamente idênticos.
 
-#### Administrador — `admin`
+### Proteção contra atribuição em massa
 
-Possui acesso completo ao módulo de clientes.
+Os campos preenchíveis do Model User são definidos
+explicitamente.
 
-#### Recepcionista — `recepcionista`
+Atributos administrativos, como role, id e
+email_verified_at, não podem ser preenchidos
+livremente por atribuição em massa.
 
-Possui acesso às operações de atendimento e gerenciamento
-de clientes, sem permissão para excluir registros.
+### Controle de acesso — RBAC
 
-#### Barbeiro — `barbeiro`
+O sistema utiliza Role-Based Access Control para
+restringir operações conforme o perfil do usuário.
 
-Não possui acesso direto ao CRUD de clientes.
-
-Futuramente, terá acesso aos recursos necessários
-para consultar e gerenciar sua própria agenda.
-
-### Matriz de permissões implementada
-
-| Funcionalidade | Admin | Recepcionista | Barbeiro |
+| Operação | Admin | Recepcionista | Barbeiro |
 |---|:---:|:---:|:---:|
-| Login | ✅ | ✅ | ✅ |
-| Logout | ✅ | ✅ | ✅ |
-| Consultar próprio usuário | ✅ | ✅ | ✅ |
 | Listar clientes | ✅ | ✅ | ❌ |
 | Cadastrar clientes | ✅ | ✅ | ❌ |
 | Consultar clientes | ✅ | ✅ | ❌ |
 | Atualizar clientes | ✅ | ✅ | ❌ |
 | Excluir clientes | ✅ | ❌ | ❌ |
 
-O perfil padrão dos novos usuários é `barbeiro`,
-evitando a atribuição automática de privilégios administrativos.
+O middleware RoleMiddleware verifica as permissões
+antes da execução das operações protegidas.
 
-O campo `role` não faz parte dos campos permitidos
-para atribuição em massa no Model User.
+As permissões serão ampliadas conforme os novos
+módulos forem implementados.
 
-As permissões estão implementadas nas rotas da API,
-com testes funcionais ainda em andamento.
+### Outras proteções
+
+- Validação utilizando Form Requests.
+- Configurações sensíveis isoladas no .env.
+- Tratamento personalizado de recursos inexistentes.
+- Consultas utilizando Eloquent ORM.
+- Testes de integridade das operações bloqueadas.
+- Isolamento do banco de dados de testes.
+
+### Segurança em desenvolvimento
+
+- [x] Auditoria inicial da autenticação.
+- [x] Limitação de login por IP e conta.
+- [x] Proteção contra enumeração de usuários.
+- [x] Proteção de campos administrativos.
+- [ ] Testes de tratamento seguro de erros internos.
+- [ ] Usuário exclusivo no PostgreSQL.
+- [ ] Auditoria de dependências.
+- [ ] Revisão das configurações de publicação.
+- [ ] Proteção CSRF e XSS na interface Blade.
+- [ ] Revisão final de segurança.
 
 ---
 
-## 🌐 Documentação da API REST
+## 🌐 API RESTful
 
-### URL base em desenvolvimento
+### URL base de desenvolvimento
 
 ```text
 http://127.0.0.1:8000/api
 ```
 
-### Endpoints de autenticação
+### Autenticação
 
-| Método | Endpoint | Descrição | Autenticação |
-|---|---|---|---|
-| POST | /api/login | Realizar login | Não |
-| POST | /api/logout | Revogar token atual | Sim |
-| GET | /api/user | Consultar usuário autenticado | Sim |
+| Método | Endpoint | Autenticação |
+|---|---|---|
+| POST | /api/login | Pública |
+| POST | /api/logout | Bearer Token |
+| GET | /api/user | Bearer Token |
 
-### Endpoints de clientes
+### Clientes
 
-| Método | Endpoint | Descrição | Perfis autorizados |
-|---|---|---|---|
-| GET | /api/clientes | Listar clientes | Admin e Recepcionista |
-| POST | /api/clientes | Cadastrar cliente | Admin e Recepcionista |
-| GET | /api/clientes/{cliente} | Consultar cliente | Admin e Recepcionista |
-| PUT | /api/clientes/{cliente} | Atualizar cliente | Admin e Recepcionista |
-| PATCH | /api/clientes/{cliente} | Atualizar cliente | Admin e Recepcionista |
-| DELETE | /api/clientes/{cliente} | Excluir cliente | Admin |
+| Método | Endpoint | Permissão |
+|---|---|---|
+| GET | /api/clientes | Admin e recepcionista |
+| POST | /api/clientes | Admin e recepcionista |
+| GET | /api/clientes/{id} | Admin e recepcionista |
+| PUT | /api/clientes/{id} | Admin e recepcionista |
+| PATCH | /api/clientes/{id} | Admin e recepcionista |
+| DELETE | /api/clientes/{id} | Admin |
 
----
+### Cabeçalhos das requisições autenticadas
 
-## 📤 Exemplos de requisições
+```http
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer SEU_TOKEN
+```
 
-### Login
-
-**POST `/api/login`**
+### Exemplo de cadastro de cliente
 
 ```json
 {
-    "email": "usuario@example.com",
-    "password": "SUA_SENHA"
+  "nome": "Pedro Silva",
+  "telefone": "19900000001",
+  "email": "pedro@example.com",
+  "data_nascimento": "2000-05-15",
+  "observacoes": "Cliente fictício."
 }
 ```
 
-### Cadastro de cliente
-
-**POST `/api/clientes`**
-
-```json
-{
-    "nome": "Cliente Exemplo",
-    "telefone": "19900000001",
-    "email": "cliente@example.com",
-    "data_nascimento": "2000-05-15",
-    "observacoes": "Informações adicionais."
-}
-```
-
-Os dados apresentados são exclusivamente demonstrativos.
-
----
-
-## 📡 Códigos de resposta HTTP
+### Códigos HTTP
 
 | Código | Significado |
 |---|---|
 | 200 | Operação realizada com sucesso |
-| 201 | Recurso criado com sucesso |
-| 401 | Credenciais inválidas ou usuário não autenticado |
-| 403 | Usuário autenticado sem permissão |
+| 201 | Recurso criado |
+| 401 | Não autenticado |
+| 403 | Acesso proibido |
 | 404 | Recurso não encontrado |
+| 405 | Método HTTP não permitido |
 | 422 | Erro de validação |
-| 429 | Limite de requisições excedido |
+| 429 | Limite de requisições atingido |
 | 500 | Erro interno do servidor |
 
-### Exemplo de acesso negado
-
-```json
-{
-    "message": "Você não possui permissão para realizar esta operação."
-}
-```
-
-### Exemplo de recurso inexistente
-
-```json
-{
-    "message": "Recurso não encontrado."
-}
-```
+A padronização das respostas com API Resources
+será implementada nas próximas etapas.
 
 ---
 
-## ⚙️ Instalação e configuração
+## 🧪 Testes automatizados
 
-### Pré-requisitos
+O projeto utiliza PHPUnit para validar
+funcionalidades, regras de segurança e regressões.
+
+### Resultados
+
+| Suíte | Testes | Assertions |
+|---|---:|---:|
+| DatabaseIsolationTest | 1 | 7 |
+| AuthenticationTest | 7 | 33 |
+| TokenSecurityTest | 8 | 24 |
+| ClienteCrudTest | 7 | 29 |
+| ClienteValidationTest | 8 | 33 |
+| RoleAuthorizationTest | 18 | 68 |
+| ApiErrorHandlingTest | 12 | 42 |
+| LoginRateLimitTest | 5 | 47 |
+| PrivilegeEscalationTest | 2 | 10 |
+| Testes padrões do Laravel | 2 | 2 |
+| **Total** | **70** | **295** |
+
+### Última regressão aprovada
+
+```text
+PHPUnit 12.5.45
+
+Runtime: PHP 8.5.9
+
+70 / 70 (100%)
+
+Time: 00:05.192
+Memory: 60.00 MB
+
+OK (70 tests, 295 assertions)
+```
+
+Data da validação: 09/12/2026.
+
+### Indicadores de qualidade
+
+| Indicador | Resultado |
+|---|---:|
+| Testes automatizados | 70 |
+| Assertions | 295 |
+| Falhas | 0 |
+| Erros | 0 |
+| Aprovação da suíte | 100% |
+| Cenários manuais de RBAC aprovados | 15/15 |
+| Cenários automatizados de RBAC aprovados | 18/18 |
+
+A aprovação dos testes representa os cenários
+verificados, não uma garantia de ausência de
+vulnerabilidades ou cobertura integral do código.
+
+### Isolamento do banco de testes
+
+Os testes utilizam SQLite em memória, evitando
+a utilização do PostgreSQL de desenvolvimento
+nas operações da conexão padrão.
+
+O ambiente possui verificações preventivas
+no TestCase para bloquear configurações
+incompatíveis com o banco isolado.
+
+### Executar os testes
+
+```bash
+php artisan config:clear
+php vendor/bin/phpunit --filter DatabaseIsolationTest
+php vendor/bin/phpunit
+```
+
+### Executar em ordem aleatória
+
+```bash
+php vendor/bin/phpunit --order-by=random
+```
+
+A execução aleatória também foi validada na
+suíte inicial de 66 testes e 268 assertions.
+
+---
+
+## ⚙️ Instalação
+
+### 1. Pré-requisitos
 
 - PHP compatível com as dependências do projeto.
 - Composer.
 - PostgreSQL.
 - Git.
-- Extensões PHP exigidas pelo Laravel e PostgreSQL.
+- Extensão pdo_pgsql.
+- Extensões pdo_sqlite e sqlite3 para testes.
 
-### 1. Clonar o repositório
-
-```bash
-git clone URL_DO_REPOSITORIO
-```
-
-### 2. Acessar o projeto
+### 2. Clonar o repositório
 
 ```bash
+git clone https://github.com/caiomarcellino11/navalha-classica.git
 cd navalha-classica
+git switch backend
 ```
+
+O repositório é colaborativo e pode exigir
+permissão de acesso.
 
 ### 3. Instalar as dependências
 
@@ -445,301 +515,180 @@ cd navalha-classica
 composer install
 ```
 
-### 4. Criar o arquivo de ambiente
+### 4. Configurar o ambiente
 
-No Windows PowerShell:
+Em uma instalação nova, utilizando PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-No Linux:
+Configure o PostgreSQL no arquivo .env:
 
-```bash
-cp .env.example .env
+```dotenv
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=navalha_classica
+DB_USERNAME=seu_usuario
+DB_PASSWORD=sua_senha
 ```
 
+Os valores devem corresponder ao ambiente
+de desenvolvimento utilizado.
+
+Nunca publique credenciais reais no GitHub.
+
 ### 5. Gerar a chave da aplicação
+
+Somente em uma instalação nova:
 
 ```bash
 php artisan key:generate
 ```
 
-### 6. Configurar o PostgreSQL
-
-Crie um banco de dados de desenvolvimento e configure
-as informações de conexão no arquivo `.env`.
-
-```env
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_DATABASE=navalha_classica
-DB_USERNAME=SEU_USUARIO
-DB_PASSWORD=SUA_SENHA
-```
-
-Os valores devem ser ajustados de acordo com o ambiente utilizado.
-
-Nunca publique credenciais reais no GitHub.
-
-### 7. Executar as migrations
+### 6. Executar as migrations
 
 ```bash
 php artisan migrate
 ```
 
-### 8. Iniciar o servidor
+A criação de uma massa completa de dados
+com Seeders será finalizada posteriormente.
+
+Para acessar rotas autenticadas, será necessário
+possuir um usuário previamente provisionado
+de maneira autorizada.
+
+### 7. Iniciar o servidor
 
 ```bash
 php artisan serve
 ```
 
-A aplicação estará disponível em:
+Endereço padrão:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-Para acessar os endpoints protegidos, será necessário possuir
-um usuário cadastrado e autorizado no ambiente local.
-
-Não existem credenciais administrativas públicas na documentação.
-
 ---
 
-## 🧪 Testes realizados
+## 🌳 Versionamento
 
-### Infraestrutura e segurança
-
-- [x] Conexão com PostgreSQL.
-- [x] Execução das migrations.
-- [x] Verificação da estrutura das tabelas.
-- [x] Login com credenciais válidas.
-- [x] Bloqueio de credenciais inválidas.
-- [x] Autenticação utilizando Bearer Token.
-- [x] Logout e revogação do token.
-- [x] Bloqueio de tokens revogados.
-- [x] Bloqueio de tokens expirados.
-- [x] Limitação de requisições de login.
-- [x] Tratamento personalizado do erro 404.
-- [x] Cadastro dos três perfis de teste.
-
-### Testes manuais de autorização
-
-| Operação | Administrador | Recepcionista | Barbeiro |
-|---|:---:|:---:|:---:|
-| Listar clientes | ✅ | ✅ | ⏳ |
-| Cadastrar clientes | ✅ | ✅ | ⏳ |
-| Consultar clientes | ✅ | ✅ | ⏳ |
-| Atualizar clientes | ✅ | ✅ | ⏳ |
-| Excluir clientes | ⏳ | 🛡️ | ⏳ |
-
-**Legenda:**
-
-- ✅ Acesso permitido corretamente.
-- 🛡️ Acesso bloqueado corretamente.
-- ⏳ Teste pendente.
-
-**Progresso atual: 9 de 15 cenários de autorização confirmados.**
-
-Os três usuários de teste já conseguiram realizar login.
-
----
-
-## 📍 Ponto atual de desenvolvimento
-
-Última atualização: 27/11/2026.
-
-O desenvolvimento foi interrompido após a autenticação
-bem-sucedida do usuário com perfil `barbeiro`.
-
-### Próximas ações imediatas
-
-- [ ] Testar o bloqueio da listagem de clientes pelo barbeiro.
-- [ ] Testar o bloqueio do cadastro pelo barbeiro.
-- [ ] Testar o bloqueio da consulta individual pelo barbeiro.
-- [ ] Testar o bloqueio da atualização pelo barbeiro.
-- [ ] Testar o bloqueio da exclusão pelo barbeiro.
-- [ ] Testar a exclusão pelo administrador.
-- [ ] Confirmar a integridade dos registros após os bloqueios.
-- [ ] Configurar um banco isolado para testes automatizados.
-- [ ] Implementar testes automatizados com PHPUnit.
-- [ ] Revisar a segurança da aplicação.
-
----
-
-## 🗺️ Roadmap do projeto
-
-### Fase 1 — Infraestrutura
-
-- [x] Inicialização do projeto Laravel.
-- [x] Configuração do Git e GitHub.
-- [x] Organização das branches.
-- [x] Configuração do PostgreSQL.
-- [x] Implementação das migrations iniciais.
-
-### Fase 2 — Gerenciamento de clientes
-
-- [x] Criação do Model Cliente.
-- [x] Criação da tabela de clientes.
-- [x] Implementação do Controller.
-- [x] Implementação dos Form Requests.
-- [x] Implementação do CRUD.
-- [ ] Finalização dos testes manuais.
-- [ ] Testes automatizados.
-
-### Fase 3 — Autenticação e autorização
-
-- [x] Configuração do Laravel Sanctum.
-- [x] Implementação do login.
-- [x] Implementação do logout.
-- [x] Expiração de tokens.
-- [x] Limitação das requisições de login.
-- [x] Implementação dos perfis.
-- [x] Implementação do RoleMiddleware.
-- [x] Proteção das rotas.
-- [ ] Finalização dos testes de permissões.
-- [ ] Criação de usuário exclusivo para o banco de dados.
-- [ ] Revisão complementar de segurança.
-
-### Fase 4 — Gerenciamento de serviços
-
-- [ ] Cadastro de serviços.
-- [ ] Definição de preços.
-- [ ] Definição da duração dos serviços.
-- [ ] Atualização e desativação de serviços.
-
-### Fase 5 — Gerenciamento de funcionários
-
-- [ ] Cadastro de funcionários.
-- [ ] Gerenciamento de barbeiros.
-- [ ] Definição de horários de trabalho.
-- [ ] Controle de disponibilidade.
-- [ ] Gerenciamento administrativo de usuários.
-
-### Fase 6 — Agendamentos
-
-- [ ] Cadastro de agendamentos.
-- [ ] Associação entre cliente, barbeiro e serviço.
-- [ ] Controle de horários disponíveis.
-- [ ] Prevenção de conflitos de horário.
-- [ ] Cancelamento de agendamentos.
-- [ ] Reagendamento.
-- [ ] Histórico de atendimentos.
-
-### Fase 7 — Gestão financeira
-
-- [ ] Registro de pagamentos.
-- [ ] Controle de receitas.
-- [ ] Relatórios financeiros.
-- [ ] Indicadores de desempenho.
-- [ ] Dashboard administrativo.
-
-### Fase 8 — Integração e disponibilização
-
-- [ ] Integração entre Front-End e Back-End.
-- [ ] Testes de integração.
-- [ ] Revisão geral do código.
-- [ ] Documentação final da API.
-- [ ] Configuração do ambiente de produção.
-- [ ] Deploy da aplicação.
-
----
-
-## 🌿 Controle de versionamento
-
-O projeto utiliza Git e GitHub para organizar o
-desenvolvimento colaborativo.
-
-### Branches principais
+O desenvolvimento utiliza branches separadas
+para organizar o trabalho colaborativo.
 
 | Branch | Finalidade |
 |---|---|
-| main | Versão principal e integrada do projeto |
-| backend | Desenvolvimento das funcionalidades Back-End |
+| main | Versão principal do projeto |
+| backend | Desenvolvimento do Back-End |
 
-Novas branches poderão ser criadas conforme a necessidade
-de organização das funcionalidades.
-
-As alterações devem ser testadas antes de serem integradas
-à branch principal por meio de Pull Requests.
-
-### Padrão de commits
-
-O projeto adota como proposta o padrão Conventional Commits.
+### Convenção de commits
 
 | Prefixo | Finalidade |
 |---|---|
 | feat | Nova funcionalidade |
-| fix | Correção de erro |
-| docs | Alteração de documentação |
-| refactor | Refatoração de código |
-| test | Implementação de testes |
+| fix | Correção de problemas |
+| test | Testes automatizados |
+| docs | Documentação |
+| refactor | Refatoração |
 | chore | Configurações e manutenção |
-| security | Melhorias de segurança |
 
-Exemplos:
-
-```bash
-git commit -m "feat: implementa cadastro de clientes"
-git commit -m "fix: corrige validacao de telefone"
-git commit -m "docs: atualiza documentacao do projeto"
-git commit -m "test: adiciona testes de autenticacao"
-```
+As alterações serão integradas à branch principal
+após revisão e validação.
 
 ---
 
-## 🔒 Cuidados com informações sensíveis
+## 📋 Requisitos acadêmicos
 
-Os seguintes arquivos e informações não devem ser
-publicados no repositório:
+O desenvolvimento segue os três pilares
+obrigatórios do Projeto Integrador Final:
 
-- Arquivo `.env`.
-- Senhas do banco de dados.
-- Chaves privadas.
-- Tokens de autenticação.
-- Credenciais administrativas.
-- Dados pessoais de clientes reais.
-- Logs contendo informações sensíveis.
-- Dependências instaladas na pasta `vendor`.
-- Arquivos gerados na pasta `node_modules`.
+1. Cadastro da entidade principal.
+2. Catálogo de produtos e serviços.
+3. Módulo de agendamentos.
 
-Contas, clientes e tokens criados para testes devem ser
-removidos ou revogados antes da utilização em produção.
+Além dos pilares, estão previstos:
 
-O arquivo `.env.example` deve conter somente configurações
-demonstrativas, sem credenciais reais.
+- Migrations, Seeders e Factories.
+- Relacionamentos Eloquent.
+- Eager Loading.
+- Resource Controllers.
+- Form Requests.
+- API Resources.
+- Layout mestre Blade.
+- Segurança OWASP.
+- Autenticação com Sanctum.
+- Coleção de requisições Postman ou Insomnia.
+- Documentação e defesa técnica.
+
+O projeto encontra-se em desenvolvimento
+e ainda não atende integralmente ao escopo final.
 
 ---
 
-## 👨‍💻 Desenvolvimento
+## 📈 Roadmap
 
-Projeto desenvolvido colaborativamente por:
+### Fase 1 — Estrutura inicial
 
-- Caio Martins
-- Beatriz
+- [x] Configuração do Laravel.
+- [x] Configuração do PostgreSQL.
+- [x] Versionamento Git.
+- [x] CRUD básico de clientes.
+- [x] Autenticação com Sanctum.
+- [x] Controle de permissões.
 
-O desenvolvimento busca aplicar conhecimentos de:
+### Fase 2 — Testes e segurança
 
-- Desenvolvimento Back-End.
-- Programação orientada a objetos.
-- Arquitetura MVC.
-- Desenvolvimento de APIs REST.
-- Modelagem de banco de dados.
-- Segurança de aplicações.
-- Controle de versionamento.
-- Engenharia de software.
-- Trabalho colaborativo.
+- [x] Isolamento dos testes.
+- [x] Testes de autenticação.
+- [x] Testes de tokens.
+- [x] Testes de CRUD.
+- [x] Testes de validação.
+- [x] Testes de autorização.
+- [x] Testes de tratamento de erros HTTP.
+- [x] Testes de Rate Limiting.
+- [x] Proteção contra enumeração de usuários.
+- [x] Testes de elevação de privilégios.
+- [ ] Tratamento seguro de erros internos.
+- [ ] Segurança do PostgreSQL.
+- [ ] Auditoria de dependências.
+- [ ] Revisão final desta fase.
+
+### Fase 3 — Funcionalidades obrigatórias
+
+- [ ] Paginação e busca de clientes.
+- [ ] API Resources.
+- [ ] Catálogo de produtos e serviços.
+- [ ] Controle de estoque.
+- [ ] Gerenciamento de barbeiros.
+- [ ] Agendamentos.
+- [ ] Cálculo automático de valores.
+- [ ] Prevenção de conflitos de horários.
+- [ ] Relacionamentos e Eager Loading.
+- [ ] Seeders e Factories dos módulos.
+
+### Fase 4 — Integração e entrega
+
+- [ ] Integração com Blade.
+- [ ] Coleção Postman ou Insomnia.
+- [ ] Validação dos critérios do professor.
+- [ ] Testes finais de regressão.
+- [ ] Documentação definitiva.
+- [ ] Defesa técnica.
+- [ ] Integração com a branch main.
 
 ---
 
 <div align="center">
 
-**Navalha Clássica — Sistema de Gestão para Barbearias**
+### Navalha Clássica 💈
 
-💈 Tecnologia, organização e eficiência.
+Desenvolvido como Projeto Integrador Final do SENAI-SP.
 
-🚧 Projeto em desenvolvimento 🚧
+Segurança • Qualidade • Aprendizado • Organização
+
+**Em desenvolvimento — Dezembro de 2026**
 
 </div>
