@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
@@ -12,6 +14,11 @@ use Laravel\Sanctum\PersonalAccessToken;
 class AuthController extends Controller
 {
     /**
+     * Hash fictício utilizado quando o usuário não existe.
+     */
+    private const DUMMY_PASSWORD_HASH = '$2y$12$xdmNBqouOV1VwpGff22QrOG007EFuKxtRUwm8TL9azb0XYHtFpXXG';
+
+    /**
      * Autenticar o usuário.
      */
     public function login(LoginRequest $request): JsonResponse
@@ -20,7 +27,13 @@ class AuthController extends Controller
 
         $user = User::where('email', $dados['email'])->first();
 
-        if (!$user || !Hash::check($dados['password'], $user->password)) {
+        // Verifica um hash mesmo quando o usuário não existe.
+        $hash = $user?->password ?? self::DUMMY_PASSWORD_HASH;
+
+        $senhaValida = Hash::check($dados['password'], $hash);
+
+        // Mantém a mesma resposta para credenciais inválidas.
+        if (!$user || !$senhaValida) {
             return response()->json([
                 'message' => 'E-mail ou senha incorretos.'
             ], 401);
