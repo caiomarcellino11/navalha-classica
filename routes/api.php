@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\ClienteController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,21 @@ Route::middleware('auth:sanctum')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
+    | Consulta do catálogo
+    |--------------------------------------------------------------------------
+    */
+
+    Route::middleware('role:admin,recepcionista,barbeiro')
+        ->group(function () {
+
+            Route::apiResource('catalogo', CatalogoController::class)
+                ->parameters(['catalogo' => 'item'])
+                ->only(['index', 'show']);
+
+        });
+
+    /*
+    |--------------------------------------------------------------------------
     | Administradores e recepcionistas
     |--------------------------------------------------------------------------
     */
@@ -53,6 +69,10 @@ Route::middleware('auth:sanctum')->group(function () {
             ClienteController::class,
             'destroy',
         ])->name('clientes.destroy');
+
+        Route::apiResource('catalogo', CatalogoController::class)
+            ->parameters(['catalogo' => 'item'])
+            ->only(['store', 'update', 'destroy']);
 
     });
 
