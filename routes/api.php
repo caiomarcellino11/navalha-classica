@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AgendamentoController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\ClienteController;
@@ -30,7 +31,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Consulta do catálogo
+    | Consulta do catálogo e dos agendamentos
     |--------------------------------------------------------------------------
     */
 
@@ -39,6 +40,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
             Route::apiResource('catalogo', CatalogoController::class)
                 ->parameters(['catalogo' => 'item'])
+                ->only(['index', 'show']);
+
+            Route::apiResource('agendamentos', AgendamentoController::class)
+                ->parameters(['agendamentos' => 'agendamento'])
                 ->only(['index', 'show']);
 
         });
@@ -54,6 +59,15 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('clientes', ClienteController::class)
             ->parameters(['clientes' => 'cliente'])
             ->except(['destroy']);
+
+        Route::apiResource('agendamentos', AgendamentoController::class)
+            ->parameters(['agendamentos' => 'agendamento'])
+            ->only(['store', 'destroy']);
+
+        Route::patch('/agendamentos/{agendamento}/status', [
+            AgendamentoController::class,
+            'update',
+        ])->name('agendamentos.status');
 
     });
 

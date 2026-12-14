@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+
+use Illuminate\Support\Facades\DB;
 use App\Http\Requests\ListarClienteRequest;
 use App\Http\Requests\StoreClienteRequest;
 use App\Http\Requests\UpdateClienteRequest;
@@ -37,8 +39,7 @@ class ClienteController extends Controller
             )
             ->appends($dados)
             ->through(
-                fn (Cliente $cliente): array =>
-                    (new ClienteResource($cliente))->resolve($request)
+                fn(Cliente $cliente): array => (new ClienteResource($cliente))->resolve($request)
             );
 
         return response()->json($clientes, 200);
@@ -64,7 +65,7 @@ class ClienteController extends Controller
             return;
         }
 
-        $query->whereLike('nome', '%'.$busca.'%');
+        $query->whereLike('nome', '%' . $busca . '%');
     }
 
     /**
@@ -111,14 +112,27 @@ class ClienteController extends Controller
     }
 
     /**
-     * Exclui um cliente.
+     * Exclui apenas clientes sem histórico de agendamentos.
      */
     public function destroy(Cliente $cliente): JsonResponse
     {
-        $cliente->delete();
+        return DB::transaction(function () use ($cliente): JsonResponse {
+            $cliente = Cliente::query()
+                ->lockForUpdate()
+                ->findOrFail($cliente->getKey());
 
-        return response()->json([
-            'message' => 'Cliente excluído com sucesso.',
-        ], 200);
+            if ($cliente->agendamentos()->exists()) {
+                return response()->json([
+                    'message' =>
+                    'Não é possível excluir um cliente vinculado a agendamentos.',
+                ], 409);
+            }
+
+            $cliente->delete();
+
+            return response()->json([
+                'message' => 'Cliente excluído com sucesso.',
+            ], 200);
+        }, 3);
     }
 }

@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ItemCatalogo extends Model
 {
@@ -77,5 +78,16 @@ class ItemCatalogo extends Model
 
         return $this->isServico()
             || ($this->isProduto() && $this->estoque > 0);
+    }
+
+    /**
+     * Registros de utilização do item em agendamentos.
+     */
+    public function agendamentoItens(): HasMany
+    {
+        return $this->hasMany(
+            AgendamentoItem::class,
+            'item_catalogo_id'
+        );
     }
 }
