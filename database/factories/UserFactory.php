@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\User;
@@ -12,13 +14,15 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
+    protected $model = User::class;
 
     /**
-     * Define the model's default state.
+     * Senha padrão utilizada nos testes automatizados.
+     */
+    protected static ?string $password = null;
+
+    /**
+     * Define os dados fictícios do usuário.
      *
      * @return array<string, mixed>
      */
@@ -34,11 +38,41 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * Gera um usuário administrador.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (): array => [
+            'role' => 'admin',
+        ]);
+    }
+
+    /**
+     * Gera um usuário recepcionista.
+     */
+    public function recepcionista(): static
+    {
+        return $this->state(fn (): array => [
+            'role' => 'recepcionista',
+        ]);
+    }
+
+    /**
+     * Gera um usuário barbeiro.
+     */
+    public function barbeiro(): static
+    {
+        return $this->state(fn (): array => [
+            'role' => 'barbeiro',
+        ]);
+    }
+
+    /**
+     * Gera um usuário com e-mail não verificado.
      */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (): array => [
             'email_verified_at' => null,
         ]);
     }
