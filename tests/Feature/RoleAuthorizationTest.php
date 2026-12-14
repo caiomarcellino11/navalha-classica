@@ -192,8 +192,8 @@ class RoleAuthorizationTest extends TestCase
     ): void {
         switch ($operacao) {
             case 'index':
-                $response->assertJsonCount(1)
-                    ->assertJsonPath('0.id', $cliente->id);
+                $response->assertJsonCount(1, 'data')
+                    ->assertJsonPath('data.0.id', $cliente->id);
                 break;
 
             case 'show':
@@ -203,7 +203,10 @@ class RoleAuthorizationTest extends TestCase
 
             case 'store':
                 $this->assertDatabaseCount('clientes', 2);
-                $this->assertDatabaseHas('clientes', $this->dadosNovoCliente());
+                $this->assertDatabaseHas(
+                    'clientes',
+                    $this->dadosNovoCliente()
+                );
                 break;
 
             case 'patch':
@@ -216,7 +219,9 @@ class RoleAuthorizationTest extends TestCase
                 break;
 
             case 'destroy':
-                $this->assertDatabaseMissing('clientes', ['id' => $cliente->id]);
+                $this->assertDatabaseMissing('clientes', [
+                    'id' => $cliente->id,
+                ]);
                 $this->assertDatabaseCount('clientes', 0);
                 break;
         }

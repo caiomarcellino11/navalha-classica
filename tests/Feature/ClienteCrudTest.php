@@ -57,7 +57,7 @@ class ClienteCrudTest extends TestCase
     }
 
     /**
-     * Verifica a listagem quando não existem clientes.
+     * Verifica a listagem paginada sem clientes cadastrados.
      */
     public function test_listar_clientes_sem_registros(): void
     {
@@ -65,11 +65,14 @@ class ClienteCrudTest extends TestCase
 
         $this->getJson('/api/clientes', $headers)
             ->assertOk()
-            ->assertExactJson([]);
+            ->assertJsonPath('data', [])
+            ->assertJsonPath('total', 0)
+            ->assertJsonPath('current_page', 1)
+            ->assertJsonPath('per_page', 15);
     }
 
     /**
-     * Verifica a listagem de clientes cadastrados.
+     * Verifica a listagem paginada de clientes cadastrados.
      */
     public function test_listar_clientes(): void
     {
@@ -79,10 +82,11 @@ class ClienteCrudTest extends TestCase
 
         $this->getJson('/api/clientes', $headers)
             ->assertOk()
-            ->assertJsonCount(1)
-            ->assertJsonPath('0.id', $cliente->id)
-            ->assertJsonPath('0.nome', $cliente->nome)
-            ->assertJsonPath('0.email', $cliente->email);
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $cliente->id)
+            ->assertJsonPath('data.0.nome', $cliente->nome)
+            ->assertJsonPath('data.0.email', $cliente->email)
+            ->assertJsonPath('total', 1);
     }
 
     /**
