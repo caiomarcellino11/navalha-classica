@@ -2,7 +2,6 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClienteController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,9 +25,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    Route::get('/user', function (Request $request) {
-        return $request->user();
-    });
+    Route::get('/user', [AuthController::class, 'me']);
 
     /*
     |--------------------------------------------------------------------------
@@ -54,7 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::delete('/clientes/{cliente}', [
             ClienteController::class,
-            'destroy'
+            'destroy',
         ])->name('clientes.destroy');
 
     });

@@ -7,9 +7,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ListarClienteRequest;
 use App\Http\Requests\StoreClienteRequest;
 use App\Http\Requests\UpdateClienteRequest;
+use App\Http\Resources\ClienteResource;
 use App\Models\Cliente;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ClienteController extends Controller
 {
@@ -33,7 +35,11 @@ class ClienteController extends Controller
                 'page',
                 (int) ($dados['page'] ?? 1)
             )
-            ->appends($dados);
+            ->appends($dados)
+            ->through(
+                fn (Cliente $cliente): array =>
+                    (new ClienteResource($cliente))->resolve($request)
+            );
 
         return response()->json($clientes, 200);
     }
@@ -70,16 +76,21 @@ class ClienteController extends Controller
 
         return response()->json([
             'message' => 'Cliente cadastrado com sucesso.',
-            'cliente' => $cliente,
+            'cliente' => (new ClienteResource($cliente))->resolve($request),
         ], 201);
     }
 
     /**
      * Consulta um cliente específico.
      */
-    public function show(Cliente $cliente): JsonResponse
-    {
-        return response()->json($cliente, 200);
+    public function show(
+        Request $request,
+        Cliente $cliente
+    ): JsonResponse {
+        return response()->json(
+            (new ClienteResource($cliente))->resolve($request),
+            200
+        );
     }
 
     /**
@@ -93,7 +104,9 @@ class ClienteController extends Controller
 
         return response()->json([
             'message' => 'Cliente atualizado com sucesso.',
-            'cliente' => $cliente->refresh(),
+            'cliente' => (new ClienteResource(
+                $cliente->refresh()
+            ))->resolve($request),
         ], 200);
     }
 
