@@ -1,0 +1,1773 @@
+{
+  "info": {
+    "_postman_id": "76134b68-4228-4d9a-9767-2e9c525ad7ce",
+    "name": "Navalha Clássica — API REST",
+    "description": "Coleção de integração local baseada na API do commit c398522. Execute apenas em banco descartável com contas fictícias. Selecione o ambiente Local e preencha as senhas somente em valores locais. Execute as pastas em ordem, interrompendo em caso de erro. Repetir a coleção cria novos registros; não execute contra dados reais. Não exporte tokens ou senhas preenchidos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token_admin}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01 — Autenticação",
+      "description": "Configure as senhas locais do administrador e do barbeiro. O login armazena tokens apenas no ambiente ativo. Não exporte o ambiente preenchido.",
+      "item": [
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"token_admin\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Token Bearer\", function () { pm.expect(dados.token_type).to.eql(\"Bearer\"); pm.expect(dados.token).to.be.a(\"string\").and.not.empty; pm.expect(dados.expires_at).to.be.a(\"string\"); });",
+                  "    pm.environment.set(\"token_admin\", String(dados.token));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email_admin}}\",\n  \"password\": \"{{senha_admin}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar perfil admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Perfil e dados públicos\", function () { pm.expect(dados.role).to.eql(\"admin\"); pm.expect(dados).not.to.have.property(\"password\"); pm.expect(dados).not.to.have.property(\"remember_token\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/user",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login barbeiro",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset(\"token_barbeiro\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Token Bearer\", function () { pm.expect(dados.token_type).to.eql(\"Bearer\"); pm.expect(dados.token).to.be.a(\"string\").and.not.empty; pm.expect(dados.expires_at).to.be.a(\"string\"); });",
+                  "    pm.environment.set(\"token_barbeiro\", String(dados.token));",
+                  "    pm.test(\"Identificador válido\", function () { pm.expect(Number(dados.user.id)).to.be.above(0); });",
+                  "    pm.environment.set(\"barbeiro_id\", String(dados.user.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email_barbeiro}}\",\n  \"password\": \"{{senha_barbeiro}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar perfil barbeiro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Perfil e dados públicos\", function () { pm.expect(dados.role).to.eql(\"barbeiro\"); pm.expect(dados).not.to.have.property(\"password\"); pm.expect(dados).not.to.have.property(\"remember_token\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/user",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_barbeiro}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 — Clientes",
+      "description": "Cria dados fictícios. A exclusão bem-sucedida usa um cliente separado, sem histórico. O cliente principal será usado no agendamento.",
+      "item": [
+        {
+          "name": "Cadastrar cliente",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sufixo = String(Date.now()) + String(Math.floor(Math.random() * 1000)).padStart(3,\"0\");",
+                  "pm.environment.set(\"sufixo\", sufixo);",
+                  "pm.environment.set(\"telefone_teste\", \"199\" + String(Math.floor(Math.random() * 100000000)).padStart(8,\"0\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 201) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Identificador válido\", function () { pm.expect(Number(dados.cliente.id)).to.be.above(0); });",
+                  "    pm.environment.set(\"cliente_id\", String(dados.cliente.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cliente Postman principal {{sufixo}}\",\n  \"telefone\": \"{{telefone_teste}}\",\n  \"email\": \"postman.principal.{{sufixo}}@example.com\",\n  \"data_nascimento\": \"1995-05-20\",\n  \"observacoes\": \"Registro fictício de integração.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar e buscar cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Paginação\", function () { pm.expect(dados.data).to.be.an(\"array\"); pm.expect(dados.current_page).to.be.a(\"number\"); pm.expect(dados.total).to.be.a(\"number\"); });",
+                  "    pm.test(\"Cliente encontrado\", function () { pm.expect(dados.data.some(x => String(x.id) === pm.environment.get(\"cliente_id\"))).to.eql(true); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes?busca={{cliente_id}}&page=1&per_page=10",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Cliente correto\", function () { pm.expect(String(dados.id)).to.eql(pm.environment.get(\"cliente_id\")); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes/{{cliente_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar cliente (PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Atualização persistida\", function () { pm.expect(dados.cliente.observacoes).to.eql(\"Preferência fictícia atualizada.\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes/{{cliente_id}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observacoes\": \"Preferência fictícia atualizada.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar cliente descartável",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sufixo = String(Date.now()) + String(Math.floor(Math.random() * 1000)).padStart(3,\"0\");",
+                  "pm.environment.set(\"sufixo\", sufixo);",
+                  "pm.environment.set(\"telefone_teste\", \"199\" + String(Math.floor(Math.random() * 100000000)).padStart(8,\"0\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 201) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Identificador válido\", function () { pm.expect(Number(dados.cliente.id)).to.be.above(0); });",
+                  "    pm.environment.set(\"cliente_exclusao_id\", String(dados.cliente.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cliente Postman exclusao {{sufixo}}\",\n  \"telefone\": \"{{telefone_teste}}\",\n  \"email\": \"postman.exclusao.{{sufixo}}@example.com\",\n  \"data_nascimento\": \"1995-05-20\",\n  \"observacoes\": \"Registro fictício de integração.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir cliente sem histórico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Mensagem de exclusão\", function () { pm.expect(dados.message).to.be.a(\"string\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes/{{cliente_exclusao_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar cliente excluído",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 404) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes/{{cliente_exclusao_id}}",
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 — Catálogo",
+      "description": "Cria produto e serviço para o agendamento e um item separado para testar exclusão.",
+      "item": [
+        {
+          "name": "Cadastrar produto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 201) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Identificador válido\", function () { pm.expect(Number(dados.item.id)).to.be.above(0); });",
+                  "    pm.environment.set(\"produto_id\", String(dados.item.id));",
+                  "    pm.test(\"Produto consistente\", function () { pm.expect(dados.item.estoque).to.eql(10); pm.expect(dados.item.duracao_minutos).to.eql(null); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Pomada Postman\",\n  \"descricao\": \"Produto fictício para integração.\",\n  \"tipo\": \"produto\",\n  \"categoria\": \"Teste Postman\",\n  \"preco\": \"25.00\",\n  \"status\": \"ativo\",\n  \"estoque\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar serviço",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 201) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Identificador válido\", function () { pm.expect(Number(dados.item.id)).to.be.above(0); });",
+                  "    pm.environment.set(\"servico_id\", String(dados.item.id));",
+                  "    pm.test(\"Serviço consistente\", function () { pm.expect(dados.item.duracao_minutos).to.eql(45); pm.expect(dados.item.estoque).to.eql(null); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Corte Postman\",\n  \"descricao\": \"Serviço fictício para integração.\",\n  \"tipo\": \"servico\",\n  \"categoria\": \"Teste Postman\",\n  \"preco\": \"40.00\",\n  \"status\": \"ativo\",\n  \"duracao_minutos\": 45\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar catálogo com filtros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Paginação\", function () { pm.expect(dados.data).to.be.an(\"array\"); pm.expect(dados.current_page).to.be.a(\"number\"); pm.expect(dados.total).to.be.a(\"number\"); });",
+                  "    pm.test(\"Filtros aplicados\", function () { pm.expect(dados.data.every(x => x.tipo === \"produto\" && x.status === \"ativo\")).to.eql(true); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo?tipo=produto&status=ativo&ordenar_preco=asc&page=1&per_page=10",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar produto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Estoque inicial\", function () { pm.expect(dados.estoque).to.eql(10); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/{{produto_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar produto (PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Estoque preservado\", function () { pm.expect(dados.item.estoque).to.eql(10); pm.expect(dados.item.descricao).to.eql(\"Descrição atualizada no Postman.\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/{{produto_id}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"Descrição atualizada no Postman.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar item descartável",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 201) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Identificador válido\", function () { pm.expect(Number(dados.item.id)).to.be.above(0); });",
+                  "    pm.environment.set(\"item_exclusao_id\", String(dados.item.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Produto descartável Postman\",\n  \"descricao\": \"Produto fictício para integração.\",\n  \"tipo\": \"produto\",\n  \"categoria\": \"Teste Postman\",\n  \"preco\": \"25.00\",\n  \"status\": \"ativo\",\n  \"estoque\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir item sem histórico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/{{item_exclusao_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar item excluído",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 404) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/{{item_exclusao_id}}",
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 — Agendamentos",
+      "description": "Execute em ordem após Clientes e Catálogo. O horário é gerado em UTC com offset explícito. O cancelamento preserva o histórico.",
+      "item": [
+        {
+          "name": "Cadastrar agendamento",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = new Date(Date.now() + 7 * 86400000);",
+                  "pm.environment.set(\"inicio_teste\", data.toISOString().slice(0,19) + \"+00:00\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 201) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Identificador válido\", function () { pm.expect(Number(dados.agendamento.id)).to.be.above(0); });",
+                  "    pm.environment.set(\"agendamento_id\", String(dados.agendamento.id));",
+                  "    pm.test(\"Total, duração e status\", function () { pm.expect(dados.agendamento.valor_total).to.eql(\"90.00\"); pm.expect(dados.agendamento.duracao_total_minutos).to.eql(45); pm.expect(dados.agendamento.status).to.eql(\"pendente\"); pm.expect(dados.agendamento.itens).to.have.lengthOf(2); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": {{cliente_id}},\n  \"barbeiro_id\": {{barbeiro_id}},\n  \"inicio\": \"{{inicio_teste}}\",\n  \"itens\": [\n    {\n      \"item_catalogo_id\": {{servico_id}},\n      \"quantidade\": 1\n    },\n    {\n      \"item_catalogo_id\": {{produto_id}},\n      \"quantidade\": 2\n    }\n  ],\n  \"observacoes\": \"Atendimento fictício via Postman.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar agendamentos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Paginação\", function () { pm.expect(dados.data).to.be.an(\"array\"); pm.expect(dados.current_page).to.be.a(\"number\"); pm.expect(dados.total).to.be.a(\"number\"); });",
+                  "    pm.test(\"Agendamento encontrado\", function () { pm.expect(dados.data.some(x => String(x.id) === pm.environment.get(\"agendamento_id\"))).to.eql(true); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos?cliente_id={{cliente_id}}&ordenar_horario=asc&per_page=10",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar agendamento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Relacionamentos carregados\", function () { pm.expect(dados.cliente.id).to.eql(Number(pm.environment.get(\"cliente_id\"))); pm.expect(dados.barbeiro.id).to.eql(Number(pm.environment.get(\"barbeiro_id\"))); pm.expect(dados.itens).to.have.lengthOf(2); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos/{{agendamento_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Verificar estoque reservado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Duas unidades reservadas\", function () { pm.expect(dados.estoque).to.eql(8); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/{{produto_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Rejeitar conflito de horário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 422) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Erros de validação\", function () { pm.expect(dados.errors).to.be.an(\"object\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": {{cliente_id}},\n  \"barbeiro_id\": {{barbeiro_id}},\n  \"inicio\": \"{{inicio_teste}}\",\n  \"itens\": [\n    {\n      \"item_catalogo_id\": {{servico_id}},\n      \"quantidade\": 1\n    },\n    {\n      \"item_catalogo_id\": {{produto_id}},\n      \"quantidade\": 2\n    }\n  ],\n  \"observacoes\": \"Atendimento fictício via Postman.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Confirmar agendamento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Status confirmado\", function () { pm.expect(dados.agendamento.status).to.eql(\"confirmado\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos/{{agendamento_id}}/status",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rejeitar conclusão antecipada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 422) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Erros de validação\", function () { pm.expect(dados.errors).to.be.an(\"object\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos/{{agendamento_id}}/status",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"concluido\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancelar agendamento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Histórico cancelado\", function () { pm.expect(dados.agendamento.status).to.eql(\"cancelado\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos/{{agendamento_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Verificar estoque devolvido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Estoque restaurado\", function () { pm.expect(dados.estoque).to.eql(10); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/{{produto_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Rejeitar cancelamento repetido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 422) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Erros de validação\", function () { pm.expect(dados.errors).to.be.an(\"object\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos/{{agendamento_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Consultar histórico cancelado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Histórico preservado\", function () { pm.expect(dados.status).to.eql(\"cancelado\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos/{{agendamento_id}}",
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 — Validações e permissões",
+      "description": "Execute depois do fluxo principal. As exclusões de registros vinculados devem ser bloqueadas.",
+      "item": [
+        {
+          "name": "Acesso sem token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 401) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Barbeiro não pode listar clientes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 403) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_barbeiro}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Barbeiro consulta sua agenda",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Paginação\", function () { pm.expect(dados.data).to.be.an(\"array\"); pm.expect(dados.current_page).to.be.a(\"number\"); pm.expect(dados.total).to.be.a(\"number\"); });",
+                  "    pm.test(\"Apenas próprios atendimentos\", function () { pm.expect(dados.data.every(x => String(x.barbeiro_id) === pm.environment.get(\"barbeiro_id\"))).to.eql(true); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/agendamentos?per_page=10",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_barbeiro}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cliente inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 422) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Erros de validação\", function () { pm.expect(dados.errors).to.be.an(\"object\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\",\n  \"telefone\": \"123\",\n  \"email\": \"invalido\",\n  \"data_nascimento\": \"2999-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Produto com preço inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 422) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.test(\"Erros de validação\", function () { pm.expect(dados.errors).to.be.an(\"object\"); });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Pomada Postman\",\n  \"descricao\": \"Produto fictício para integração.\",\n  \"tipo\": \"produto\",\n  \"categoria\": \"Teste Postman\",\n  \"preco\": \"0.00\",\n  \"status\": \"ativo\",\n  \"estoque\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Impedir exclusão de cliente vinculado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 409) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/clientes/{{cliente_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Impedir exclusão de produto vinculado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 409) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/{{produto_id}}",
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Login inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 401) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/login",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"inexistente@example.com\",\n  \"password\": \"credencial-ficticia-invalida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 — Encerrar autenticação",
+      "description": "Revoga os tokens do ambiente ativo. Execute por último.",
+      "item": [
+        {
+          "name": "Logout admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/logout",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rejeitar token revogado admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 401) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.environment.unset(\"token_admin\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/user",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout barbeiro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 200) {",
+                  "    const dados = pm.response.json();",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/logout",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_barbeiro}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rejeitar token revogado barbeiro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+                  "pm.test(\"Resposta JSON\", function () { pm.response.to.be.json; });",
+                  "if (pm.response.code === 401) {",
+                  "    const dados = pm.response.json();",
+                  "    pm.environment.unset(\"token_barbeiro\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/user",
+            "description": "",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_barbeiro}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

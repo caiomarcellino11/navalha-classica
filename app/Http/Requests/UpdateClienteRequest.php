@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -49,7 +51,8 @@ class UpdateClienteRequest extends FormRequest
             'observacoes' => [
                 'sometimes',
                 'nullable',
-                'string'
+                'string',
+                'max:2000'
             ]
         ];
     }
@@ -72,7 +75,8 @@ class UpdateClienteRequest extends FormRequest
             'data_nascimento.date_format' => 'Utilize o formato AAAA-MM-DD.',
             'data_nascimento.before_or_equal' => 'A data de nascimento não pode ser futura.',
 
-            'observacoes.string' => 'As observações devem ser um texto.'
+            'observacoes.string' => 'As observações devem ser um texto.',
+            'observacoes.max' => 'As observações devem ter até 2000 caracteres.',
         ];
     }
 }

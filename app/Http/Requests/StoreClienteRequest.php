@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -18,7 +20,7 @@ class StoreClienteRequest extends FormRequest
             'telefone' => ['required', 'regex:/^[0-9]{10,11}$/', 'unique:clientes,telefone'],
             'email' => ['required', 'email', 'max:255', 'unique:clientes,email'],
             'data_nascimento' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
-            'observacoes' => ['nullable', 'string'],
+            'observacoes' => ['nullable', 'string', 'max:2000'],
         ];
     }
 
@@ -39,6 +41,7 @@ class StoreClienteRequest extends FormRequest
             'data_nascimento.date_format' => 'Informe uma data de nascimento válida.',
             'data_nascimento.before_or_equal' => 'A data de nascimento deve ser hoje ou anterior.',
             'observacoes.string' => 'As observações devem ser um texto.',
+            'observacoes.max' => 'As observações devem ter até 2000 caracteres.',
         ];
     }
 }
