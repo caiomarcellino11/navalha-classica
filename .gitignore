@@ -1,27 +1,48 @@
+# Arquivos de ambiente e credenciais
+.env
+.env.*
+!.env.example
+/auth.json
+*.pem
+*.key
+
+# Logs e arquivos temporários
 *.log
 .DS_Store
-.env
-.env.backup
-.env.production
-.phpactor.json
+Thumbs.db
 .phpunit.result.cache
-/.codex
-/.cursor/
-/.idea
-/.nova
 /.phpunit.cache
-/.vscode
-/.zed
-/auth.json
+
+# Bancos de dados locais
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Dependências
+/vendor
 /node_modules
+
+# Arquivos gerados pelo Front-End
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
+
+# Arquivos internos do Laravel
 /storage/*.key
 /storage/pail
-/vendor
 _ide_helper.php
+
+# IDEs e ferramentas de desenvolvimento
+.phpactor.json
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vscode
+/.zed
+
+# Ambientes locais
 Homestead.json
 Homestead.yaml
-Thumbs.db

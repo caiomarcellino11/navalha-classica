@@ -1,1 +1,1 @@
-//
+// Interações das interfaces da Navalha Clássica.

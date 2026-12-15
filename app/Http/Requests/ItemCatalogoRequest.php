@@ -67,7 +67,7 @@ abstract class ItemCatalogoRequest extends FormRequest
                 'nullable',
                 'integer',
                 'min:1',
-                'max:2147483647',
+                'max:720',
             ],
         ];
     }
@@ -109,6 +109,7 @@ abstract class ItemCatalogoRequest extends FormRequest
 
             'duracao_minutos.min' =>
                 'A duração deve ser de pelo menos um minuto.',
+            'duracao_minutos.max' => 'A duração não pode ultrapassar 720 minutos.',
         ];
     }
 
